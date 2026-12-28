@@ -8,6 +8,9 @@ const strings={
 };
 export const msg=key=>strings[key][['zh-CN','en','ja'].indexOf(document.documentElement.lang)];
 const labels={
+'应用':['Apps','アプリ'],'文档':['Documents','ドキュメント'],'帮助与自查':['Support','サポート'],
+'开发者门户':['Developer Portal','開発者ポータル'],'语言':['Language','言語'],
+'活动信息':['Event info','イベント情報'],
 '比赛':['Competition','コンテスト'],'首页':['Home','ホーム'],'关于比赛':['About','概要'],'参赛流程':['Guide','応募方法'],
 '全部作品':['Gallery','作品一覧'],'立即参赛':['Submit','応募する'],'报名参赛':['Submit a project','作品を応募'],
 '应用项目':['Applications','アプリ'],'其他项目':['Other projects','その他の作品'],'全部':['All','すべて'],
@@ -36,10 +39,13 @@ const labels={
 '上传应用':['Publish your app','アプリを公開'],'命令行工具 czdev':['Command line · czdev','コマンドライン · czdev'],'使用 czdev 从命令行提交应用。':['Publish from the command line with czdev. ','czdev でアプリを提出できます。'],'查看 AppBuilder ↗':['View AppBuilder ↗','AppBuilder を見る ↗'],
 '开发者中心':['Developer Portal','開発者ポータル'],'通过浏览器上传应用包，在开发者中心管理项目。':['Upload a package and manage projects in your browser.','ブラウザでパッケージの投稿と管理ができます。'],'提交前，请先阅读应用包格式与上传规范。':['Read the submission guide before publishing.','投稿前にガイドをご確認ください。'],'查看提交文档 ↗':['Read guide ↗','ガイド ↗'],'上传应用 ↗':['Publish app ↗','投稿する ↗'],
 '应用上架后还需填写比赛报名表。其他项目可直接提交项目链接与图文介绍。':['Register your app separately from publishing it. For other projects, submit a link and an illustrated description.','ストアへの公開後、別途応募してください。その他の作品はリンクと画像付きの紹介文で応募できます。'],
-'2026.12.31 → 2027.02.28 · 2027.03.14':['Opens Dec 31, 2026 · Closes Feb 28, 2027 · Results Mar 14, 2027','2026年12月31日受付開始 · 2027年2月28日締切 · 3月14日結果発表']
+'2027.01.01 → 2027.02.28 · 2027.03.14':['Opens Jan 1, 2027 · Closes Feb 28, 2027 · Results Mar 14, 2027','2027年1月1日受付開始 · 2027年2月28日締切 · 3月14日結果発表']
 };
 export function translate(locale){
   if(locale==='zh-CN')return;
+  const english=locale==='en';
+  document.querySelector('.brand').setAttribute('aria-label',english?'CardputerZero Store Home':'CardputerZero Store ホーム');
+  document.querySelector('#nav-toggle').setAttribute('aria-label',english?'Toggle navigation':'ナビゲーションを開閉');
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   while(walker.nextNode()){
     const node=walker.currentNode;

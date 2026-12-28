@@ -1,0 +1,92 @@
+/* V8 artwork. The last 88 of 933 units form the navigation strip.
+   Keep the stickers over the strip clickable outside the two links. */
+.kv-stage {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  line-height: normal;
+}
+#kv-svg { display: block; width: 100%; height: auto; user-select: none; }
+#home ~ .nav {
+  margin-top: -4.583333vw;
+  min-height: 46px;
+  max-height: none;
+  background: #131820;
+}
+#home ~ .nav:not(.pinned) {
+  width: fit-content;
+  margin-inline: auto;
+  border: 0;
+}
+#home ~ .nav:not(.pinned) a {
+  width: 12.604167vw;
+  min-width: 120px;
+  font-size: clamp(14px, 1.25vw, 24px);
+  transition: color .25s, background .25s;
+}
+#home ~ .nav:not(.pinned) a:not([data-to="about"], [data-to="gallery"]),
+#home ~ .nav:not(.pinned) .about-label,
+.nav.pinned .info-label, body:not([data-page="home"]) .info-label { display: none; }
+#home ~ .nav:not(.pinned) a:hover { background: #2e4a32; color: #e6f9d8; box-shadow: none; }
+#home ~ .nav:not(.pinned) [data-to="about"] { background: #97e361; color: #17202c; }
+#home ~ .nav:not(.pinned) [data-to="about"]:hover { background: #a9ee78; color: #17202c; }
+#about, #process { scroll-margin-top: max(46px, 4.583333vw); }
+@media(max-width: 760px) {
+  #home ~ .nav { width: 100%; margin-top: 0; }
+  #home ~ .nav:not(.pinned) { width: 100%; }
+  #home ~ .nav:not(.pinned) a { width: 50%; }
+}
+.layer .actor{transform-box:view-box;transition:filter .25s ease}
+.key,.codewin,#sticker-termwin,#sticker-mic,#sticker-speaker{cursor:pointer}
+#title2 .ch-pi{cursor:pointer}
+
+/* hover lift ~4px (4.8 SVG units at 1600px stage width) */
+.hover-float .actor{transition:transform .25s ease,filter .25s ease}
+.hover-float:hover .actor{transform:translateY(-4.8px)}
+
+/* click press bounce; alt & 3 use a gentler tap */
+.key.is-pressed .actor,.codewin.is-pressed .actor{animation:keyPress .36s cubic-bezier(.22,1.4,.4,1)}
+@keyframes keyPress{0%{transform:translateY(0) scale(1)}38%{transform:translateY(8px) scale(.95)}72%{transform:translateY(-2px) scale(1.02)}100%{transform:translateY(0) scale(1)}}
+.soft-key.is-pressed .actor{animation:softTap .3s ease}
+@keyframes softTap{0%{transform:translateY(0) scale(1)}45%{transform:translateY(2.5px) scale(.992)}100%{transform:translateY(0) scale(1)}}
+
+/* Only the sign swings. Its pin stays fixed. */
+#tag-board{transform-origin:959.4px 521.5px;animation:breeze 3.47s ease-in-out infinite}
+@keyframes breeze{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.2deg)}}
+
+/* title: π badge shakes left-right on hover (1.6s); purple round eyes sway in loop */
+#title2 .ch-pi:hover{animation:piShake 1.6s ease-in-out both}
+@keyframes piShake{
+  0%,100%{transform:translateX(0) rotate(0)}
+  8%{transform:translateX(-8px) rotate(-7deg)}
+  18%{transform:translateX(8px) rotate(7deg)}
+  28%{transform:translateX(-8px) rotate(-7deg)}
+  38%{transform:translateX(8px) rotate(7deg)}
+  48%{transform:translateX(-7px) rotate(-6deg)}
+  58%{transform:translateX(7px) rotate(6deg)}
+  68%{transform:translateX(-5px) rotate(-4deg)}
+  78%{transform:translateX(5px) rotate(4deg)}
+  88%{transform:translateX(-2px) rotate(-2deg)}
+}
+#title1 .ch-inf{animation:infSway 2.4s ease-in-out infinite}
+@keyframes infSway{0%,100%{transform:translateX(-6px) rotate(-7deg)}50%{transform:translateX(6px) rotate(7deg)}}
+
+/* feedback layers */
+.fx-layer,.ambient-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bubble{position:absolute;transform:translate(-50%,-50%);padding:.35cqw .75cqw;border-radius:999px;font-size:1cqw;font-weight:800;white-space:nowrap;background:#97e361;color:#17202c;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:bubbleUp 1.15s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes bubbleUp{0%{opacity:0;transform:translate(-50%,-20%) scale(.5)}18%{opacity:1;transform:translate(-50%,-65%) scale(1.12)}100%{opacity:0;transform:translate(-50%,-190%) scale(.96)}}
+.ripple{position:absolute;width:3cqw;height:3cqw;border-radius:50%;border:.18cqw solid rgba(151,227,97,.8);transform:translate(-50%,-50%) scale(.2);animation:rippleOut .75s ease-out forwards}
+@keyframes rippleOut{to{opacity:0;transform:translate(-50%,-50%) scale(2.8)}}
+.wave{position:absolute;width:2.4cqw;height:2.4cqw;border-radius:50%;border:.2cqw solid var(--wave-color,#97e361);box-shadow:0 0 1.2cqw var(--wave-color,#97e361);transform:translate(-50%,-50%) scale(.35);animation:waveOut .9s cubic-bezier(.15,.65,.4,1) forwards}
+@keyframes waveOut{0%{opacity:.95;transform:translate(-50%,-50%) scale(.35)}100%{opacity:0;transform:translate(-50%,-50%) scale(4.4)}}
+.confetti{position:absolute;font-weight:900;animation:confettiFly 1.25s cubic-bezier(.15,.7,.4,1) forwards;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.confetti.paper{width:.6cqw;height:.38cqw;border-radius:1px;background:currentColor;text-shadow:none}
+@keyframes confettiFly{0%{opacity:1;transform:translate(-50%,-50%) scale(.5) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot))}}
+.amb-glyph{position:absolute;font-family:ui-monospace,monospace;font-weight:700;opacity:.13;font-size:1.3cqw;animation:ambRise var(--dur) linear infinite;animation-delay:var(--delay)}
+@keyframes ambRise{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.16}88%{opacity:.12}100%{transform:translateY(-45cqw) rotate(120deg);opacity:0}}
+
+
+@media (prefers-reduced-motion: reduce) {
+  #stage * { animation: none !important; transition: none !important; }
+  .ambient-layer, .fx-layer { display: none; }
+}

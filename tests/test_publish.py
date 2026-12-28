@@ -44,3 +44,22 @@ class Publish(TestCase):
         self.assertFalse(build.safe_link("file:///bad"))
         self.assertFalse(build.safe_link("//bad"))
         self.assertTrue(build.safe_link("https://example.com/test.jpg"))
+
+    def test_competition_navigation(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build, "OUT", Path(tmp)/"dist"):
+            build.build(*data())
+            for page in ("", "submit", "gallery", "gallery/projects/demo"):
+                html = (build.OUT/page/"index.html").read_text()
+                for route in ("", "apps", "documents", "support"):
+                    self.assertIn(f'href="https://cardputer.cc/#/{route}"', html)
+                self.assertIn('id="locale-select"', html)
+                self.assertIn('aria-controls="nav"', html)
+                prefix = "../" * len(Path(page).parts) or "./"
+                self.assertIn(f'src="{prefix}assets/favicon.png"', html)
+                self.assertEqual('id="kv-svg"' in html, not page)
+            home = (build.OUT/"index.html").read_text()
+            self.assertIn('href="./#about"', home)
+            self.assertIn('href="./gallery/"', home)
+            self.assertIn('src="./assets/hero.js"', home)
+            self.assertNotIn('btnSound', home)
+            self.assertNotIn('class="notes"', home)

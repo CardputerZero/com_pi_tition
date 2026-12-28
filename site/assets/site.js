@@ -3,9 +3,24 @@ import {translate, msg} from './translation.js';
 const page=document.body.dataset.page;
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
-const lang=$('#locale');
+const lang=$('#locale-select');
+const storeNav=$('#nav'), toggle=$('#nav-toggle');
+function setMenu(open){
+  storeNav.classList.toggle('open',open);
+  toggle.setAttribute('aria-expanded',String(open));
+}
+toggle.onclick=()=>setMenu(!storeNav.classList.contains('open'));
+document.addEventListener('click',event=>{
+  if(storeNav.classList.contains('open') && !toggle.contains(event.target))setMenu(false);
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && storeNav.classList.contains('open')){
+    setMenu(false);
+    toggle.focus();
+  }
+});
 const saved=localStorage.getItem('hub.locale') || navigator.language;
-const locale=lang.value=saved.startsWith('zh')?'zh-CN':saved.startsWith('ja')?'ja':'en';
+const locale=lang.value=saved.startsWith('en')?'en':saved.startsWith('ja')?'ja':'zh-CN';
 document.documentElement.lang=locale;
 lang.onchange=()=>{localStorage.setItem('hub.locale',lang.value);location.reload()};
 translate(locale);
@@ -29,9 +44,12 @@ function tabs(active){
   }
 }
 if(page==='home'){
+  const nav=$('.nav');
   const update=()=>{
+    // Expand the two hero links into the full competition menu when it sticks.
+    nav.classList.toggle('pinned',nav.getBoundingClientRect().top<1);
     let dest='home';
-    for(const name of ['about','process'])if(document.getElementById(name).getBoundingClientRect().top<=$('.nav').offsetHeight+18)dest=name;
+    for(const name of ['about','process'])if(document.getElementById(name).getBoundingClientRect().top<=nav.offsetHeight+18)dest=name;
     mark(dest);
   };
   const anchor=()=>{
@@ -47,6 +65,7 @@ if(page==='home'){
   addEventListener('load',anchor);
   matchMedia('(max-width:850px)').addEventListener('change',anchor);
   addEventListener('scroll',update,{passive:true});
+  addEventListener('resize',update);
 }
 if(page==='submit'){
   // Only use a validated pair of test forms in a single private preview tab.
@@ -94,8 +113,10 @@ function project(p){
 }
 async function gallery(){
   const status=$('#status'),grid=$('#grid');
-  const results=await Promise.allSettled([get('apps.json'),get('projects.json'),get(locale+'.json'),
-    get('https://cardputer.cc/generated/registry.json')]);
+  const entries=get('apps.json');
+  const catalog=entries.then(packages=>packages.length
+    ? get('https://cardputer.cc/generated/registry.json') : {apps:[]});
+  const results=await Promise.allSettled([entries,get('projects.json'),get(locale+'.json'),catalog]);
   const [packages,projects,dict,registry]=results.map(r=>r.value);
   const names=new Set(packages);
   const apps=registry?.apps?.filter(a=>a.review?.status==='approved' && names.has(a.download?.package));
