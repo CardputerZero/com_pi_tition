@@ -49,4 +49,16 @@
 </div>
 <main>{{content}}</main>
 <footer><b>CardputerZero · Pi Day</b><a href="{{root}}#home">返回赛事首页 ↑</a></footer>
+<script id="competition-analytics">
+  // Check the private form fragment before site.js removes it from the address.
+  if (location.origin === 'https://cardputer.cc' &&
+      location.pathname.startsWith('/dev-com_pi_tition/') &&
+      !location.hash.includes('?test=') && !new URLSearchParams(location.search).has('test')) {
+    const tracker = document.createElement('script');
+    tracker.src = 'https://analytics.m5stack.com/api/script.js';
+    tracker.dataset.siteId = '12949b7162b4';
+    tracker.async = true;
+    document.head.append(tracker);
+  }
+</script>
 </body></html>

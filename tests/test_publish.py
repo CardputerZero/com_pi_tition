@@ -53,6 +53,7 @@ class Publish(TestCase):
                 for route in ("", "apps", "documents", "support"):
                     self.assertIn(f'href="https://cardputer.cc/#/{route}"', html)
                 self.assertIn('id="locale-select"', html)
+                self.assertEqual(html.count('id="competition-analytics"'), 1)
                 self.assertIn('aria-controls="nav"', html)
                 prefix = "../" * len(Path(page).parts) or "./"
                 self.assertIn(f'src="{prefix}assets/favicon.png"', html)
