@@ -1,68 +1,32 @@
-name: Build and sync competition
+name: Deploy competition page
 on:
-  push:
-    branches: [main]
-  schedule:
-    - cron: '17 */2 * * *'
   workflow_dispatch:
+
 permissions:
   contents: read
+
 concurrency:
   group: competition-pages
   cancel-in-progress: false
+
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    outputs:
-      changed: ${{ steps.check.outputs.changed }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install -r requirements.txt
-      - run: python -m unittest discover -s tests
-      - run: node tests/test_reader.cjs && node tests/test_form_access.cjs && node tests/test_preview.mjs
-      - name: Build public files
-        env:
-          GALLERY_MODE: ${{ vars.GALLERY_MODE }}
-          GALLERY_WEB_APP: ${{ secrets.GALLERY_WEB_APP }}
-          GALLERY_CREDENTIAL: ${{ secrets.GALLERY_CREDENTIAL }}
-          SHEET_ID: ${{ secrets.SHEET_ID }}
-          SHEETS_READER: ${{ secrets.SHEETS_READER }}
-          APP_FORM_URL: ${{ vars.APP_FORM_URL }}
-          PROJECT_FORM_URL: ${{ vars.PROJECT_FORM_URL }}
-        run: python scripts/ci_build.py
-      - id: check
-        run: |
-          cd dist
-          sum=$(find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
-          echo "$sum" > revision.txt
-          previous=$(curl --max-time 12 -fsS "https://cardputer.cc/dev-com_pi_tition/revision.txt?v=$GITHUB_RUN_ID" || true)
-          if [[ "$sum" == "$previous" && "$GITHUB_EVENT_NAME" == schedule ]]; then
-            echo changed=false >> "$GITHUB_OUTPUT"
-          else
-            echo changed=true >> "$GITHUB_OUTPUT"
-          fi
-      - uses: actions/upload-pages-artifact@v3
-        if: steps.check.outputs.changed == 'true'
-        with:
-          path: dist
   deploy:
-    if: needs.build.outputs.changed == 'true'
-    needs: build
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
       - id: pages
         uses: actions/deploy-pages@v4

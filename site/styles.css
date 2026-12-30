@@ -1,0 +1,598 @@
+
+/* 全局基础样式。图片与字体位于 assets 目录。 */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #10151d; }
+
+/* 01 · Pi Day 主视觉与互动效果 */
+@font-face { font-family: KVHero; src: url("assets/KVHero.ttf") format("truetype"); }
+@font-face { font-family: KVDev; src: url("assets/KVDev.ttf") format("truetype"); }
+@font-face { font-family: KVBoard; src: url("assets/KVBoard.ttf") format("truetype"); }
+@font-face { font-family: KVResult; src: url("assets/KVResult.ttf") format("truetype"); }
+@font-face { font-family: KVPi; src: url("assets/KVPi.ttf") format("truetype"); }
+
+
+/* Banner 以整页宽度等比例缩放，底色与赛事信息区保持一致。 */
+.pi-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 933;
+  overflow: hidden;
+  container-type: inline-size;
+  background: #10151d;
+  color: #f6f1e5;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+#kv-svg { display: block; width: 100%; height: auto; }
+#kv-svg text { -webkit-user-select: text; user-select: text; }
+
+:where(.pi-hero) .layer .actor {transform-box:view-box;transition:filter .25s ease}
+:where(.pi-hero) .key, :where(.pi-hero) .codewin {cursor:pointer}
+:where(.pi-hero) #title2 .ch-pi {cursor:pointer}
+
+/* hover lift ~4px (4.8 SVG units at 1600px stage width) */
+:where(.pi-hero) .hover-float .actor {transition:transform .25s ease,filter .25s ease}
+:where(.pi-hero) .hover-float:hover .actor {transform:translateY(-4.8px)}
+
+/* click press bounce; alt & 3 use a gentler tap */
+:where(.pi-hero) .key.is-pressed .actor, :where(.pi-hero) .codewin.is-pressed .actor {animation:keyPress .36s cubic-bezier(.22,1.4,.4,1)}
+@keyframes keyPress{0%{transform:translateY(0) scale(1)}38%{transform:translateY(8px) scale(.95)}72%{transform:translateY(-2px) scale(1.02)}100%{transform:translateY(0) scale(1)}}
+:where(.pi-hero) .soft-key.is-pressed .actor {animation:softTap .3s ease}
+@keyframes softTap{0%{transform:translateY(0) scale(1)}45%{transform:translateY(2.5px) scale(.992)}100%{transform:translateY(0) scale(1)}}
+
+/* notice board: pin fixed, cord + board sway gently like a breeze (1.5x faster than v5) */
+:where(.pi-hero) #tag-board {transform-origin:959.4px 521.5px;animation:breeze 3.47s ease-in-out infinite}
+@keyframes breeze{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.2deg)}}
+
+/* title C sits 10px lower than the rest of the first line */
+:where(.pi-hero) #title1 .ch-c {transform:translateY(10px)}
+
+/* 外层仅在首次显示时颤动 0.5 秒，内层保留原本的悬停和点击效果。 */
+@media (prefers-reduced-motion: no-preference) {
+  #title2 .pi-intro {
+    transform-box: view-box;
+    transform-origin: 1065.8px 424.1px;
+    animation: piIntroShake 0.5s ease-in-out 1;
+  }
+}
+@keyframes piIntroShake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  2.5%, 12.5%, 22.5%, 32.5%, 42.5%, 52.5%, 62.5% {
+    transform: translateX(-5px) rotate(-5deg);
+  }
+  7.5%, 17.5%, 27.5%, 37.5%, 47.5%, 57.5%, 67.5% {
+    transform: translateX(5px) rotate(5deg);
+  }
+  72.5%, 82.5% { transform: translateX(-3px) rotate(-3deg); }
+  77.5%, 87.5% { transform: translateX(3px) rotate(3deg); }
+  92.5% { transform: translateX(-1.5px) rotate(-1.5deg); }
+  97.5% { transform: translateX(1.5px) rotate(1.5deg); }
+}
+
+/* title: π badge shakes left-right on hover (1.6s); purple round eyes sway in loop */
+:where(.pi-hero) #title2 .ch-pi:hover {animation:piShake 1.6s ease-in-out both}
+@keyframes piShake{
+  0%,100%{transform:translateX(0) rotate(0)}
+  8%{transform:translateX(-8px) rotate(-7deg)}
+  18%{transform:translateX(8px) rotate(7deg)}
+  28%{transform:translateX(-8px) rotate(-7deg)}
+  38%{transform:translateX(8px) rotate(7deg)}
+  48%{transform:translateX(-7px) rotate(-6deg)}
+  58%{transform:translateX(7px) rotate(6deg)}
+  68%{transform:translateX(-5px) rotate(-4deg)}
+  78%{transform:translateX(5px) rotate(4deg)}
+  88%{transform:translateX(-2px) rotate(-2deg)}
+}
+:where(.pi-hero) #title1 .ch-inf {animation:infSway 2.4s ease-in-out infinite}
+@keyframes infSway{0%,100%{transform:translateX(-6px) rotate(-7deg)}50%{transform:translateX(6px) rotate(7deg)}}
+
+/* feedback layers */
+:where(.pi-hero) .fx-layer, :where(.pi-hero) .ambient-layer {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+:where(.pi-hero) .bubble {position:absolute;transform:translate(-50%,-50%);padding:.35cqw .75cqw;border-radius:999px;font-size:1cqw;font-weight:800;white-space:nowrap;background:#97e361;color:#17202c;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:bubbleUp 1.15s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes bubbleUp{0%{opacity:0;transform:translate(-50%,-20%) scale(.5)}18%{opacity:1;transform:translate(-50%,-65%) scale(1.12)}100%{opacity:0;transform:translate(-50%,-190%) scale(.96)}}
+:where(.pi-hero) .ripple {position:absolute;width:3cqw;height:3cqw;border-radius:50%;border:.18cqw solid rgba(151,227,97,.8);transform:translate(-50%,-50%) scale(.2);animation:rippleOut .75s ease-out forwards}
+@keyframes rippleOut{to{opacity:0;transform:translate(-50%,-50%) scale(2.8)}}
+:where(.pi-hero) .wave {position:absolute;width:2.4cqw;height:2.4cqw;border-radius:50%;border:.2cqw solid var(--wave-color,#97e361);box-shadow:0 0 1.2cqw var(--wave-color,#97e361);transform:translate(-50%,-50%) scale(.35);animation:waveOut .9s cubic-bezier(.15,.65,.4,1) forwards}
+@keyframes waveOut{0%{opacity:.95;transform:translate(-50%,-50%) scale(.35)}100%{opacity:0;transform:translate(-50%,-50%) scale(4.4)}}
+:where(.pi-hero) .confetti {position:absolute;font-weight:900;animation:confettiFly 1.25s cubic-bezier(.15,.7,.4,1) forwards;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+:where(.pi-hero) .confetti.paper {width:.6cqw;height:.38cqw;border-radius:1px;background:currentColor;text-shadow:none}
+@keyframes confettiFly{0%{opacity:1;transform:translate(-50%,-50%) scale(.5) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot))}}
+:where(.pi-hero) .amb-glyph {position:absolute;font-family:ui-monospace,monospace;font-weight:700;opacity:.13;font-size:1.3cqw;animation:ambRise var(--dur) linear infinite;animation-delay:var(--delay)}
+@keyframes ambRise{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.16}88%{opacity:.12}100%{transform:translateY(-45cqw) rotate(120deg);opacity:0}}
+
+/* 02 · 赛事内容 */
+/* 仅包含原稿的日期数字和 Pi Day 字形，其他字符由系统字体补足。 */
+@font-face {
+  font-family: "CZ Display";
+  src: url("assets/display.ttf") format("truetype");
+  font-display: swap;
+}
+
+.contest {
+  --ink: #27213a;
+  --body: #354740;
+  --title: #19222a;
+  --lime: #97e361;
+  --gold: #fed15f;
+  --mint: #d7fef7;
+  --edge: clamp(1.25rem, 6vw, 5rem);
+  --inset: clamp(2.5rem, 3.5vw, 2.75rem);
+}
+
+
+.contest, :where(.contest) h1, :where(.contest) h2, :where(.contest) h3, :where(.contest) h4, :where(.contest) p, :where(.contest) figure, :where(.contest) ol, :where(.contest) ul, :where(.contest) dl, :where(.contest) dd { margin: 0; }
+.contest {
+  position: relative;
+  isolation: isolate;
+  background: #10151d;
+  color: var(--ink);
+  font: 1rem/1.5 "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+:where(.contest) ol, :where(.contest) ul { padding: 0; list-style: none; }
+:where(.contest) img { display: block; max-width: 100%; height: auto; }
+:where(.contest) h1, :where(.contest) h2 { color: var(--lime); }
+:where(.contest) h1 { font-size: clamp(2.125rem, 4.2vw, 3.25rem); line-height: 1.4; }
+:where(.contest) h2 { font-size: clamp(2.25rem, 4.6vw, 3.6875rem); line-height: 1.32; }
+:where(.contest) h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.4375; }
+:where(.contest) h4 { font-size: clamp(1.25rem, 2vw, 1.5625rem); }
+.contest {
+  width: min(100% - clamp(3rem, 10vw, 8rem), 75rem);
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 2vw, 2.5rem) clamp(5rem, 12vw, 9.625rem);
+}
+
+/* 卡片底边独立绘制，贴纸可溢出圆角。 */
+:where(.contest) .panel {
+  --accent: #fb85a7;
+  position: relative;
+  border-radius: 1.25rem;
+  padding: var(--inset) var(--edge);
+}
+:where(.contest) .panel::before {
+  content: "";
+  position: absolute;
+  inset: .5rem 0 -.5rem;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #000, var(--accent));
+}
+:where(.contest) .sticker {
+  position: absolute;
+  width: min(var(--size, 5.875rem), 6vw + 1.375rem);
+  top: 0;
+  left: 0;
+  transform: translate(var(--x, -46%), var(--y, -40%));
+}
+:where(.contest) .tile {
+  border-radius: .625rem;
+  background: #fff3dc;
+  box-shadow: 0 5px #392d37;
+}
+
+/* 关于比赛 */
+:where(.contest) .intro {
+  display: grid;
+  align-items: start;
+  gap: 2.5rem;
+  margin-bottom: clamp(4rem, 9.375vw, 7.5rem);
+}
+:where(.contest) .intro-copy p {
+  margin-top: 1.25rem;
+  max-width: 30rem;
+  color: #bdc6cd;
+  font-size: .9375rem;
+  line-height: 1.7333;
+}
+/* SVG 内的底板为 555 × 340，星星向上延伸 27，右侧预留 29。 */
+:where(.contest) .device {
+  position: relative;
+  width: min(100%, 34.6875rem);
+  aspect-ratio: 555 / 340;
+  justify-self: center;
+}
+:where(.contest) .device-panel {
+  position: absolute;
+  left: 0;
+  top: calc(-27 / 340 * 100%);
+  width: calc(584 / 555 * 100%);
+  max-width: none;
+  pointer-events: none;
+}
+:where(.contest) .device-photo {
+  position: absolute;
+  /* 外壳覆盖 21 格，从 x=99 到 456。原图左、右透明留边分别为 4px 和 5px。 */
+  width: calc(100% * 357 / 555 * 1106 / 1097);
+  left: calc(100% * 99 / 555);
+  top: 50%;
+  transform: translate(calc(-100% * 4 / 1106), -50%);
+}
+
+/* 参赛时间 */
+:where(.contest) .schedule {
+  --accent: #e5a4ff;
+  background: #bcea9c;
+  margin-top: clamp(3rem, 4.6vw, 3.6875rem);
+  padding-inline: min(var(--edge), 4.5rem);
+  padding-bottom: 2.5rem;
+}
+:where(.contest) .schedule-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+}
+:where(.contest) .pi-day {
+  display: flex;
+  color: #fff6e5;
+  font: clamp(1.625rem, 4vw, 3.125rem)/.92 "CZ Display", sans-serif;
+  text-shadow: -.03em .08em #535b74;
+}
+:where(.contest) .pi-day span { color: #c49af5; text-shadow: -.03em .08em #4f3a76; margin-right: .2em; }
+:where(.contest) .pi-day img { width: .46em; align-self: start; }
+:where(.contest) .timeline {
+  --gap: 3.5rem;
+  display: grid;
+  gap: var(--gap);
+  margin-top: 1.4375rem;
+  font-weight: 700;
+}
+:where(.contest) .timeline li {
+  position: relative;
+  padding: 1rem clamp(1rem, 2vw, 1.625rem) .875rem;
+  background: #dfffc8;
+  border-radius: 1rem;
+}
+:where(.contest) .timeline li + li::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(var(--gap) / -2);
+  width: min(2.625rem, 6vw + 1rem);
+  aspect-ratio: 59 / 39;
+  background: url("assets/arrow.svg") center / contain no-repeat;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+:where(.contest) time { display: block; font-size: 1.125rem; line-height: 1.3333; }
+:where(.contest) time span {
+  display: block;
+  color: #9855f2;
+  font: clamp(3.125rem, 5vw, 3.75rem)/1.16667 "CZ Display", sans-serif;
+}
+
+/* 比赛奖品 · 设计稿中的标题与标签字形 */
+@font-face {
+  font-family: PrizeDisplay;
+  src: url("assets/PrizeDisplay.ttf") format("truetype");
+  font-display: swap;
+  ascent-override: 80%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
+
+:where(.contest) .prize {
+  --accent: #49d1b8;
+  container-type: inline-size;
+  margin-top: clamp(4.75rem, 9.06vw, 7.25rem);
+  padding: 0;
+  border-radius: 1rem;
+  isolation: isolate;
+  background: transparent;
+}
+:where(.contest) .prize::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #b8e4dc;
+  z-index: -1;
+}
+.prize .prize-heart {
+  position: absolute;
+  width: 8%;
+  left: -4.1566%;
+  top: -3.2304cqw;
+}
+.prize #prize {
+  position: absolute;
+  z-index: 1;
+  left: 4.977%;
+  top: 4.635cqw;
+  font: 400 2.66667cqw/1 PrizeDisplay, "PingFang SC", sans-serif;
+}
+
+/* 以 1200 × 556 为基准。图层跟随卡片宽度缩放。 */
+.prize-showcase {
+  position: relative;
+  aspect-ratio: 1200 / 556;
+  color: #27213a;
+  font: 400 1rem/1 PrizeDisplay, "PingFang SC", sans-serif;
+  white-space: nowrap;
+}
+.prize-showcase::before {
+  content: "";
+  position: absolute;
+  left: 5.91667%;
+  top: 22.30216%;
+  width: 88.33333%;
+  aspect-ratio: 1060 / 394;
+  background: url("assets/prize-grid.svg") center / 100% 100% no-repeat;
+}
+.prize-labels {
+  position: absolute;
+  left: 9.17672%;
+  top: 25.40196%;
+  width: 29.16667%;
+  aspect-ratio: 350 / 340;
+  container-type: inline-size;
+  background: url("assets/prize-labels.svg") center / contain no-repeat;
+}
+.prize-labels > *, .prize-pi {
+  position: absolute;
+  font-weight: 400;
+  transform-origin: left top;
+}
+.prize-edition {
+  left: 9.88%;
+  top: 9.291%;
+  font-size: 7.42857cqw;
+  transform: rotate(-3.45deg);
+}
+.prize-color {
+  left: 9.63%;
+  top: 32.80%;
+  color: #000;
+  font-size: 11.42857cqw;
+  transform: rotate(-2deg);
+}
+.prize-name {
+  left: 4.333%;
+  top: 58.99%;
+  font-size: 12.57143cqw;
+}
+.prize-product {
+  position: absolute;
+  left: 38.34338%;
+  top: 9.21491%;
+  width: 55%;
+  aspect-ratio: 660 / 480;
+  container-type: inline-size;
+  background: url("assets/prize-orbit.svg") center / contain no-repeat;
+}
+.prize-product img {
+  position: absolute;
+  left: 10.89076%;
+  top: 7.86771%;
+  width: 73.89409%;
+  height: auto;
+}
+.prize-pi {
+  left: 90.17%;
+  top: 82.14%;
+  color: #17202c;
+  font-size: 4.84848cqw;
+  transform: rotate(10deg);
+}
+.prize-ok {
+  position: absolute;
+  top: 15.51%;
+  left: 35.01%;
+  width: 8.33333%;
+  aspect-ratio: 100 / 80;
+  display: grid;
+  place-items: center;
+  font-size: 2.16667cqw;
+  color: #fff;
+  transform: rotate(-12.65deg);
+}
+.prize-ok::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/prize-ok.svg") center / contain no-repeat;
+  transform: rotate(12.65deg);
+  z-index: -1;
+}
+
+/* 窄屏将文字和实物图分行，保持设备和贴纸的比例。 */
+@container (max-width: 700px) {
+  .prize .prize-heart { width: 12%; left: -5.8%; top: -5cqw; }
+  .prize #prize {
+    position: relative;
+    left: auto;
+    top: auto;
+    padding: 8cqw 7cqw 0;
+    font-size: clamp(1.4rem, 6.2cqw, 1.875rem);
+  }
+  .prize-showcase {
+    aspect-ratio: auto;
+    padding: 9cqw 0 8cqw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2cqw;
+  }
+  .prize-showcase::before {
+    inset: 6cqw 5% 7cqw;
+    width: auto;
+    aspect-ratio: auto;
+    border-radius: .875rem;
+    background:
+      linear-gradient(#e3c89c66 1px, transparent 1px) 0 0 / 8cqw 8cqw,
+      linear-gradient(90deg,#e3c89c66 1px, transparent 1px) 0 0 / 8cqw 8cqw,
+      linear-gradient(125deg,#fff9ea,#ffebc6);
+    box-shadow: 0 5px #392d37;
+  }
+  .prize-labels { position: relative; inset: auto; width: min(74%, 20rem); }
+  .prize-product { position: relative; inset: auto; width: 87%; }
+  .prize-ok { top: 1.5cqw; left: 73%; width: 19%; font-size: 4.94cqw; }
+}
+
+/* 要求与上传方式 */
+:where(.contest) .rules {
+  background: #fff6dc;
+  margin-top: clamp(5.5rem, 10.86vw, 8.6875rem);
+  padding-bottom: clamp(4rem, 11.875vw, 9.5rem);
+}
+:where(.contest) .requirements {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: clamp(2rem, 4.7vw, 3.75rem);
+  color: var(--body);
+}
+:where(.contest) .requirements div { border-top: 2px solid #6f9f92; padding-top: .875rem; }
+:where(.contest) dt { font-size: 1.25rem; font-weight: 700; line-height: 1.4; color: var(--title); }
+:where(.contest) dd { margin-top: .375rem; line-height: 1.4375; }
+:where(.contest) .upload {
+  margin-top: clamp(4rem, 9.765625vw, 7.8125rem);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.55556;
+}
+/* 上传提示与两组评分说明使用同一套响应式排版。 */
+:where(.contest) .upload > p,
+:where(.contest) .category > p {
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+:where(.contest) .upload > p { margin-top: .5rem; color: var(--ink); }
+:where(.contest) .channel {
+  border-radius: .75rem;
+  padding: 1.875rem clamp(1rem, 2vw, 1.5rem) 2.1875rem;
+}
+:where(.contest) .apps { margin-top: 2.1875rem; background: #ffdbdb; box-shadow: 0 8px #fb85a7; }
+:where(.contest) .others { margin-top: clamp(2.75rem, 5.08vw, 4.0625rem); background: var(--mint); box-shadow: 0 8px #42726b; }
+:where(.contest) .channel h4 { display: flex; align-items: center; gap: 1rem; line-height: 1.52; }
+:where(.contest) .number {
+  flex: none;
+  text-align: center;
+  background: #fff6dc;
+  color: #17202c;
+  font: 800 1rem/1.625rem system-ui, sans-serif;
+  min-width: 2.625rem;
+  border: 2px solid;
+  box-shadow: 1px 5px, -1px 4px;
+  transform: rotate(-5deg);
+}
+:where(.contest) .others .number { background: #ffc8e2; }
+:where(.contest) .channel p { margin-top: 1.125rem; color: var(--body); }
+:where(.contest) .channel p a { color: inherit; font-weight: 700; text-underline-offset: .2em; }
+:where(.contest) .actions {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem);
+  justify-content: center;
+  gap: 1.25rem min(10%, 6.375rem);
+  margin-top: 1.6875rem;
+}
+:where(.contest) .button {
+  display: grid;
+  place-items: center;
+  padding: .875rem .5rem;
+  border-radius: .5625rem;
+  background: var(--gold);
+  color: var(--ink);
+  box-shadow: 0 5px;
+  font-size: clamp(1rem, 1.65vw, 1.28125rem);
+  font-weight: 700;
+  line-height: 1.463415;
+  text-decoration: none;
+  text-align: center;
+}
+:where(.contest) .apps .button:first-child { background: var(--mint); }
+:where(.contest) .others .button:first-child { background: #c4eba8; }
+:where(.contest) .others .button:last-child { background: #FFD4D4; }
+:where(.contest) .button:focus-visible { outline: 3px solid #483178; outline-offset: 6px; }
+@media (hover: hover) {
+  :where(.contest) .button:hover { transform: translateY(-2px); box-shadow: 0 7px; }
+}
+:where(.contest) .button[href]:active { transform: translateY(3px); box-shadow: 0 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  :where(.contest) .button { transition: transform .15s, box-shadow .15s; }
+}
+
+/* 评分标准 */
+:where(.contest) .judging {
+  --accent: #ffa4dc;
+  background: #d8c6f6;
+  margin-top: clamp(5.5rem, 10.08vw, 8.0625rem);
+  padding-inline: min(var(--edge), 4.5rem);
+  padding-bottom: clamp(4rem, 11.64vw, 9.3125rem);
+}
+:where(.contest) .judging .sticker { --x: -34%; --y: -48%; }
+:where(.contest) .category { text-align: center; color: var(--title); margin-top: clamp(2rem, 4.2vw, 3.375rem); }
+:where(.contest) .category + .category { margin-top: clamp(3.75rem, 6.72vw, 5.375rem); }
+:where(.contest) .category h4 {
+  margin: auto;
+  width: min(100%, 17rem);
+  padding: .5625rem .25rem;
+  border: 2px solid #17202c;
+  border-radius: .625rem;
+  box-shadow: 0 4px #17202c;
+  background: var(--gold);
+  font: bold clamp(1rem, 2.2vw, 1.45rem)/1.5 Arial, "PingFang SC", sans-serif;
+}
+:where(.contest) .category p {
+  margin: clamp(1.75rem, 3.5vw, 2.75rem) auto 2rem;
+  color: var(--body);
+}
+:where(.contest) .category + .category > p { color: var(--ink); margin-bottom: 1.9375rem; }
+:where(.contest) .awards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem .75rem;
+}
+:where(.contest) .awards li {
+  flex: 0 1 calc((100% - .75rem) / 2);
+  max-width: 10.375rem;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .75rem;
+  padding: 1.1875rem .25rem 1.5625rem;
+  font-weight: 700;
+}
+:where(.contest) .awards img { width: 4.5rem; }
+
+/* 平板与桌面。间距随可用空间变化，内容始终保持自然高度。 */
+@media (min-width: 34rem) {
+  :where(.contest) .actions { grid-template-columns: repeat(2, minmax(0, 16rem)); }
+  :where(.contest) .awards { gap: 1.25rem 1rem; }
+  :where(.contest) .awards li { flex-basis: calc((100% - 2rem) / 3); }
+}
+@media (min-width: 48rem) {
+  :where(.contest) .intro { grid-template-columns: 1fr 46.25%; }
+  :where(.contest) .intro-copy { padding-top: .625rem; }
+  :where(.contest) .timeline { --gap: min(9vw, 8.0625rem); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :where(.contest) .timeline li + li::before {
+    left: calc(var(--gap) / -2);
+    top: 51%;
+    width: min(5vw, 3.6875rem);
+    transform: translate(-50%, -50%);
+  }
+  :where(.contest) .pi-day { transform: translate(25%, -35%); }
+  :where(.contest) .requirements { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :where(.contest) .awards { margin-inline: -1.25rem; }
+}
+@media (min-width: 66rem) {
+  :where(.contest) .awards li { flex-basis: calc((100% - 5rem) / 6); }
+}
+@media (min-width: 83rem) {
+  :where(.contest) .intro-copy, :where(.contest) .process > h2 { margin-left: -.5rem; }
+  :where(.contest) .device { justify-self: end; margin-right: -.375rem; }
+  :where(.contest) .intro-copy p { max-width: 29.25rem; }
+  :where(.contest) .timeline { --gap: 8.0625rem; }
+  :where(.contest) .pi-day { transform: translate(28%, -35%); }
+  :where(.contest) .prize { margin-left: -1px; margin-right: 1px; }
+  :where(.contest) .rules > h3 { margin-left: -.5rem; }
+  :where(.contest) .requirements { margin-inline: -1px -2.125rem; }
+  :where(.contest) .judging { margin-left: -.3125rem; margin-right: .3125rem; }
+  :where(.contest) .category:first-of-type .awards { transform: translateX(-.5625rem); }
+}
+
+
+/* The localized prize label must fit the same printed sticker. */
+:lang(ja).prize-color { font-size: 7cqw; top: 35%; }
+:lang(en).prize-color { font-size: 9cqw; top: 34%; }
+:lang(en) .timeline li { text-wrap: balance; }
