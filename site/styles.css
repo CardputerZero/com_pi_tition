@@ -372,11 +372,6 @@ body { margin: 0; background: #10151d; }
   transform-origin: center;
   transform: translate(-50%, -50%) rotate(-3deg);
 }
-.prize-edition:lang(en) {
-  font: 400 7.42857cqw/1 PrizeDisplay, sans-serif;
-  text-transform: uppercase;
-  translate: 0 .07em;
-}
 .prize-name {
   left: 4.333%;
   top: 58.99%;
