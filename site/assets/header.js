@@ -22,7 +22,7 @@
       toggle.focus();
     }
   });
-  matchMedia('(max-width: 767px)').addEventListener('change', () => setMenu(false));
+  matchMedia('(max-width: 879px)').addEventListener('change', () => setMenu(false));
 
   // Keep the original Chinese text and line break opportunities for switching back.
   const labels = Array.from(document.querySelectorAll('[data-en]'), element => {

@@ -29,6 +29,7 @@
     </button>
 
     <nav class="store-nav" id="nav">
+      <a href="#stage" aria-current="page" data-en="Com&quot;π&quot;tition" data-ja="開発コンテスト">开发比赛</a>
       <a href="https://cardputer.cc/#/apps" data-en="Apps" data-ja="アプリ">应用</a>
       <a href="https://cardputer.cc/#/documents" data-en="Documents" data-ja="ドキュメント">文档</a>
       <a href="https://cardputer.cc/#/support" data-en="Support" data-ja="サポート">帮助与自查</a>
@@ -2554,16 +2555,12 @@
 
 <path d="M1039.89 614.99C1041.05 620.758 1044.22 624.219 1049.41 625.373C1044.22 626.527 1041.05 629.987 1039.89 635.756C1038.74 629.987 1035.57 626.527 1030.38 625.373C1035.57 624.219 1038.74 620.758 1039.89 614.99Z" fill="#FFDC73" stroke-width="1.38436" stroke-linejoin="round" stroke="#17202C" />
 
-<text x="795.5" y="703" fill="#27213A" font-family="KVBoard, sans-serif" font-size="18" data-en="Submissions" data-ja="応募期間">参赛报名</text>
-
-
-<text x="1121.8" y="702.61" fill="#27213A" font-family="KVBoard, sans-serif" font-size="18" text-anchor="end">2027.1.1 - 2.28</text>
-
-
-<text x="795.5" y="745.5" fill="#27213A" font-family="KVBoard, sans-serif" font-size="18" data-en="Results" data-ja="結果発表">结果公布</text>
-
-
-<text x="1123" y="749" fill="#27213A" font-family="KVResult, sans-serif" font-size="32" text-anchor="end">3.14</text>
+<g class="board-dates" fill="#27213A">
+  <text x="795" y="695" data-en="Competition Period" data-ja="開催期間">比赛时间</text>
+  <text x="1124" y="695" text-anchor="end" data-en="Jan 1 - Feb 28, 2027" data-ja="2027.1.1 - 2.28">2027.1.1 - 2.28</text>
+  <text x="795" y="743" data-en="Winners Announced" data-ja="結果発表">结果公布</text>
+  <text x="1124" y="743" text-anchor="end" data-en="Mar 14, 2027 (Pi Day)" data-ja="2027.3.14 (Pi Day)">2027.3.14 (Pi Day)</text>
+</g>
 
 </g><g id="tag-pin"><path opacity="0.8" d="M959.426 536.254C966.116 536.254 971.539 531.218 971.539 525.006C971.539 518.794 966.116 513.758 959.426 513.758C952.736 513.758 947.312 518.794 947.312 525.006C947.312 531.218 952.736 536.254 959.426 536.254Z" fill="#101620" />
 <path d="M959.429 530.631C965.402 530.631 970.244 525.788 970.244 519.815C970.244 513.842 965.402 509 959.429 509C953.455 509 948.613 513.842 948.613 519.815C948.613 525.788 953.455 530.631 959.429 530.631Z" fill="url(#paint265_linear_210_2)" stroke-width="2.24958" stroke="#101620" />
@@ -2763,7 +2760,7 @@
     <section class="intro" aria-labelledby="about">
       <div class="intro-copy">
         <h1 id="about" data-en="About the competition" data-ja="コンテスト概要">关于比赛</h1>
-        <p data-en="Build something that fits in your pocket. Whether it’s an app or a hardware mod, bring your idea to life on a real CardputerZero." data-ja="CardputerZero で、ポケットに収まる作品を作ってみませんか。アプリからハードウェアの改造まで、アイデアを実機で体験できる形にしましょう。">为 CardputerZero 做一件能装进口袋的作品。从一段应用程序到一次<wbr>硬件改装，把你的想法做成可以在真机上体验的作品。</p>
+        <p data-en="Build something fun and useful for your CardputerZero. Create an app anyone can download and install from the CardputerZero Store, connect your CardputerZero to devices you use at home or at work, or take on an ambitious hardware mod. Bring your idea to life on real hardware!" data-ja="あなたの CardputerZero で、楽しくて役に立つものを作ってみませんか？ ストアからいつでもダウンロードして使えるアプリの開発も、家庭や職場で使う機器との連携も、本格的なハードウェアの改造も大歓迎です。アイデアを形にして、実機で動かしてみましょう！">为你的 CardputerZero 做一件有趣又实用的作品吧！你可以开发一款让大家随时从商店下载安装的应用，也可以让 CardputerZero 与你在生活和工作中常用的设备联动，甚至挑战一次复杂的硬件改装。让你的创意在真机上跑起来！</p>
       </div>
       <figure class="device">
         <img class="device-panel" src="assets/about-device-panel.svg" width="584" height="373" alt="">
@@ -2797,15 +2794,14 @@
 
       <section class="panel prize" aria-labelledby="prize">
         <img class="prize-heart" src="assets/prize-heart.svg" alt="">
-        <h3 id="prize" data-en="Prizes" data-ja="賞品">比赛奖品</h3>
+        <h3 id="prize" data-en="Prize" data-ja="賞品">比赛奖品</h3>
         <figure class="prize-showcase">
           <figcaption class="prize-labels">
-            <span class="prize-edition" lang="en">GOLD EDITION</span>
-            <span class="prize-color" data-en="Gold" data-ja="ゴールド">金色</span>
+            <span class="prize-edition" data-en="Gold Edition" data-ja="ゴールド版">金色版</span>
             <strong class="prize-name" lang="en">CardputerZero</strong>
           </figcaption>
           <div class="prize-product">
-            <img src="assets/prize-device.png" width="1140" height="935" alt="金色 CardputerZero 掌上电脑" data-attr="alt" data-en="Gold CardputerZero" data-ja="ゴールドの CardputerZero">
+            <img src="assets/prize-device.png" width="1140" height="935" alt="金色版 CardputerZero 掌上电脑" data-attr="alt" data-en="CardputerZero Gold Edition" data-ja="CardputerZero ゴールド版">
             <span class="prize-pi" aria-hidden="true">π</span>
           </div>
           <span class="prize-ok" aria-hidden="true">OK</span>
@@ -2815,69 +2811,63 @@
       <section class="panel rules" aria-labelledby="requirements">
         <img class="sticker" src="assets/seal.svg" alt="">
         <h3 id="requirements" data-en="Entry requirements" data-ja="応募条件">参赛要求</h3>
-        <dl class="requirements">
-          <div>
-            <dt data-en="Eligibility" data-ja="応募資格">参赛对象</dt>
-            <dd data-en="Eligibility requirements for individuals and teams will be announced later." data-ja="個人・チームの応募条件は後日発表します。">个人与团队的报名条件待公布。</dd>
-          </div>
-          <div>
-            <dt data-en="Eligible projects" data-ja="対象作品">作品范围</dt>
-            <dd data-en="CardputerZero apps, system software, hardware mods and add-ons." data-ja="CardputerZero のアプリ、システムソフトウェア、ハードウェアの改造や拡張。">CardputerZero 应用、系统级项目及硬件改装扩展项目。</dd>
-          </div>
-          <div>
-            <dt data-en="Example materials" data-ja="提出物の例">材料示例</dt>
-            <dd data-en="Project overview, app package and screenshots" data-ja="作品概要、アプリのファイル、動作画面">项目简介、应用文件、演示画面</dd>
-          </div>
-        </dl>
 
-        <section class="upload" aria-labelledby="upload">
-          <h3 id="upload" data-en="Submit your work" data-ja="作品の投稿">上传项目</h3>
-          <p data-en="Submit apps to the CardputerZero Store and publish other projects on Hackster.io." data-ja="アプリは CardputerZero Store に投稿し、その他の作品は Hackster.io で公開してください。">应用类作品提交至 CardputerZero 应用商店，其他项目发布到 Hackster.io。</p>
+        <div class="upload" id="upload">
           <article class="channel apps">
             <h4><span class="number">01</span><span data-en="Apps" data-ja="アプリ部門">应用类</span></h4>
-            <p><span data-en="Submit your app through the " data-ja="">通过</span><a href="https://dev.cardputer.cc/" data-en="Developer Portal" data-ja="開発者ポータル">开发者中心</a><span data-en=" or use czdev from the command line." data-ja="またはコマンドラインツール czdev からアプリを投稿してください。">或命令行工具 czdev 提交应用。</span></p>
+            <p data-en="If users can download and install your app through the CardputerZero Store, submit it directly to the store. Your app automatically enters the competition once it passes review and goes live." data-ja="CardputerZero Store からダウンロードしてインストールできるアプリは、ストアに直接投稿してください。審査に通り、ストアで公開されると、自動的にエントリーされます。">如果你的应用可供用户从 CardputerZero Store 下载安装，请直接提交至商店。应用通过审核并上架后即自动参赛。</p>
+            <ul>
+              <li><span data-en="Start by reading the " data-ja="まず、">请先阅读</span><a href="https://cardputer.cc/#/documents" data-en="developer documentation" data-ja="開発ドキュメント">开发文档</a><span data-en=". Build your app using the " data-ja="をお読みください。">。你可以使用</span><a href="https://github.com/CardputerZero/template" data-en="app template" data-ja="アプリ開発テンプレート">应用开发模板</a><span data-en=" or any other method you prefer. Once you’ve tested and debugged your app, submit it using the czdev command-line tool or the " data-ja="を使うか、お好みの方法でアプリを開発してください。動作確認とデバッグが済んだら、コマンドラインツールの czdev または">，也可以用其他方式创建和开发应用。调试完成后，请通过命令行工具 czdev 或</span><a href="https://dev.cardputer.cc/" data-en="app submission portal" data-ja="アプリ投稿サイト">应用提交网站</a><span data-en="." data-ja="からアプリを投稿してください。">提交应用。</span></li>
+              <li data-en="Attach a demo video to the GitHub pull request created when you submit your app. You must film a physical CardputerZero as you launch, use, and exit the app. Submissions with screen recordings or simulated demos will be rejected. If the video exceeds the attachment size limit, you can lower the resolution and upload it again, or include a link in the pull request to a copy hosted on a cloud storage service or social media platform." data-ja="投稿時に GitHub で作成されるプルリクエストに、デモ動画を添付してください。必ず CardputerZero の実機をカメラで撮影し、アプリの起動、操作、終了までの一連の流れを見せてください。画面録画やシミュレーターを使った動画は受け付けません。動画が添付ファイルのサイズ上限を超える場合は、解像度を下げて再度アップロードするか、クラウドストレージやソーシャルメディアに投稿した動画のリンクをプルリクエストに記載してください。">提交后，请在自动生成的 GitHub 拉取请求（Pull Request）中附上演示视频。视频必须为 CardputerZero 真机实拍，完整展示应用的启动、操作和退出过程。使用录屏或模拟演示的投稿将被拒绝。如果视频超出附件大小限制，可以降低视频分辨率后再上传，或在拉取请求中附上网盘或社交媒体平台上的视频链接。</li>
+              <li data-en="If your app was already available in the store before the competition began, we recommend submitting an update during the competition to help us track its statistics." data-ja="コンテスト開始前からストアで公開されているアプリについては、データの集計を円滑にするため、開催期間中に一度アップデートを投稿することをおすすめします。">如果你的应用在比赛开始前就已上架，建议在比赛期间提交一次更新，方便我们统计数据。</li>
+            </ul>
             <div class="actions">
-              <a class="button" href="https://cardputer.cc/#/documents/cp0-submit" data-en="Submission guide" data-ja="投稿ガイド">查看提交指南</a>
+              <a class="button" href="https://cardputer.cc/#/documents" data-en="Read developer docs" data-ja="開発ドキュメントを読む">阅读开发文档</a>
               <a class="button" href="https://cardputer.cc/#/apps" data-en="Browse all apps" data-ja="アプリ一覧">查看所有应用</a>
             </div>
           </article>
           <article class="channel others">
             <h4><span class="number">02</span><span data-en="Other projects" data-ja="その他の部門">其他类</span></h4>
-            <p data-en="Describe your system or hardware project on Hackster.io and show how it works on CardputerZero." data-ja="Hackster.io でシステムやハードウェアの作品を紹介し、CardputerZero での動作を見せてください。">在 Hackster.io 上介绍你的系统或硬件项目，展示它在 CardputerZero 上的运行效果。</p>
+            <p data-en="If your project goes beyond building an app, publish it on Hackster.io. Examples include developing a complete operating system for CardputerZero, connecting it to specialized equipment, or modifying its hardware." data-ja="アプリ開発の枠を超えるプロジェクトは、Hackster.io で公開してください。たとえば、CardputerZero 向けにOS 全体を開発する、専用機器と連携させる、ハードウェアを改造するといったプロジェクトが該当します。">如果你的项目不止于应用开发，比如为 CardputerZero 打造完整的操作系统、让它与专用设备联动，或对它进行硬件改装，请将项目发布到 Hackster.io。</p>
+            <ul>
+              <li data-en="List “M5Stack CardputerZero” as one of the products used in your project to enter the competition automatically." data-ja="プロジェクトの使用製品に「M5Stack CardputerZero」を追加するだけで、自動的にエントリーされます。">只要项目所用的产品列表中包含「M5Stack CardputerZero」，该项目就会自动参赛。</li>
+            </ul>
             <div class="actions">
-              <a class="button" href="https://www.hackster.io/projects/new" data-en="Create a project" data-ja="プロジェクトを作成">创建项目</a>
-              <a class="button" href="https://www.hackster.io/m5stack" data-en="Browse M5Stack projects" data-ja="M5Stack の作品を見る">浏览 M5Stack 项目</a>
+              <a class="button" href="https://www.hackster.io/projects/new" data-en="Submit your project" data-ja="作品を投稿する">提交参赛项目</a>
+              <a class="button" href="https://www.hackster.io/m5stack/products/cardputerzero" data-en="Browse all projects" data-ja="プロジェクト一覧">查看所有项目</a>
             </div>
           </article>
-        </section>
+        </div>
       </section>
 
       <section class="panel judging" aria-labelledby="judging">
         <img class="sticker" src="assets/sun.svg" alt="">
-        <h3 id="judging" data-en="Judging criteria" data-ja="審査基準">评分标准</h3>
+        <h3 id="judging" data-en="Awards" data-ja="賞の一覧">奖项设置</h3>
         <section class="category">
-          <h4 data-en="Apps" data-ja="アプリ部門">Application · 应用项目</h4>
-          <p data-en="The 50 most downloaded apps make the shortlist. The top three automatically win the Popular Choice Award." data-ja="ダウンロード数上位50作品が最終選考に進み、上位3作品には人気賞が贈られます。">按应用下载量排名，前 50 个项目入围，前 3 名直接获得最佳人气奖。</p>
+          <h4 data-en="Apps" data-ja="アプリ部門">应用类</h4>
           <ul class="awards">
             <li class="tile"><img src="assets/popular.svg" alt=""><span data-en="Popularity" data-ja="人気">人气</span></li>
             <li class="tile"><img src="assets/idea.svg" alt=""><span data-en="Creativity" data-ja="アイデア">创意</span></li>
-            <li class="tile"><img src="assets/productivity.svg" alt=""><span data-en="Productivity" data-ja="仕事効率化">生产力</span></li>
+            <li class="tile"><img src="assets/productivity.svg?v=blue-wrench" alt=""><span data-en="Productivity" data-ja="仕事効率化">生产力</span></li>
             <li class="tile"><img src="assets/game.svg" alt=""><span data-en="Games" data-ja="ゲーム">游戏</span></li>
             <li class="tile"><img src="assets/ui.svg" alt="">UI/UX</li>
             <li class="tile"><img src="assets/ai.svg" alt=""><span data-en="AI apps" data-ja="AIアプリ">AI应用</span></li>
           </ul>
         </section>
         <section class="category">
-          <h4 data-en="Other projects" data-ja="その他の部門">Others · 其他项目</h4>
-          <p data-en="Three winners will be selected across system software, hardware mods and add-ons." data-ja="システムソフトウェアとハードウェアの改造・拡張を合わせて3組の受賞者を選びます。">从系统级项目和硬件改装扩展项目中，共选出 3 位获奖者。</p>
+          <h4 data-en="Other projects" data-ja="その他の部門">其他类</h4>
           <ul class="awards">
             <li class="tile"><img src="assets/os.svg" alt="">OS</li>
             <li class="tile"><img src="assets/hardware.svg" alt=""><span data-en="Hardware" data-ja="ハードウェア">硬件应用</span></li>
-            <li class="tile"><img src="assets/more.svg" alt=""><span data-en="Other" data-ja="その他">其他</span></li>
           </ul>
         </section>
+        <p class="awards-note" data-en="Each award listed above will have one winner. We may add more awards later. Each entry and each creator may win at most one award." data-ja="各賞につき1名を選出します。今後、賞を追加する場合があります。受賞は1作品につき1回、作者1人につき1回までとします。">以上奖项各设 1 个获奖名额，后续可能增设其他奖项。同一作品、同一作者不重复获奖。</p>
+        <p class="awards-note"
+          data-en="From March 1 to 14, 2027, M5Stack will contact winners using an official account or a verified affiliated account to confirm their awards and collect shipping details. Please check your email (if you provided an address) and your messages on GitHub and Hackster.io. Verify the sender’s identity before sharing your shipping details."
+          data-ja="2027年3月1日から14日までの間に、M5Stack の公式アカウントまたは認証済みの関連アカウントから、受賞者の方にご連絡し、受賞結果を確認のうえ、賞品の発送先を伺います。GitHub や Hackster.io のメッセージをご確認ください。メールアドレスをご提供いただいた方は、メールもご確認ください。発送先をお知らせいただく前に、必ず送信元が正規のアカウントであることをご確認ください。">2027 年 3 月 1 日至 14 日，M5Stack 官方账号或经认证的附属账号将通过电子邮件（如您已提供邮箱地址）、GitHub 或 Hackster.io 与获奖者联系，确认获奖结果并收集奖品寄送信息。请及时查收消息，并在提供寄送信息前核实发件人身份。</p>
       </section>
     </section>
+    <footer class="contest-footer" data-en="M5Stack has the final say on how the competition rules are interpreted." data-ja="本コンテストの規則に関する最終的な解釈権は M5Stack に帰属します。">本次比赛的最终解释权归 M5Stack 所有</footer>
   </main>
 
   <!-- 03 · 键帽、音效、礼花与悬挂动画的交互逻辑 -->

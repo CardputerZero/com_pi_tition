@@ -94,9 +94,22 @@ html {
   font-weight: 600;
 }
 
+.store-nav:lang(ja) {
+  font-family: var(--localized-font, var(--font-ui));
+}
+
+.store-nav:lang(en) a {
+  font-weight: 700;
+}
+
 .store-nav a:hover {
   background: rgba(255, 255, 255, 0.05);
   color: var(--color-text);
+}
+
+.store-nav a[aria-current="page"] {
+  background: #222825;
+  color: #f1f5f2;
 }
 
 .store-nav a.nav-external {
@@ -168,7 +181,7 @@ html {
   max-width: 138px;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 879px) {
   html { --store-bar-height: 64px; }
 
   .store-bar {
@@ -249,7 +262,7 @@ html {
 }
 
 /* Leave space for the longer localized navigation labels on tablets. */
-@media (max-width: 919px) {
+@media (max-width: 1023px) {
   .language-picker {
     width: 38px;
     height: 38px;
